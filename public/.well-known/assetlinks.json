@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rdosio.missingsound",
+      "sha256_cert_fingerprints": [
+        "1F:01:C5:A4:81:47:EB:25:B1:47:04:13:53:46:F1:23:06:C1:1C:F2:C5:21:CE:F0:4A:8F:73:81:59:24:05:0B"
+      ]
+    }
+  }
+]

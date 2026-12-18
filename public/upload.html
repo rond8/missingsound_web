@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Missing Sound — Studio Uploader</title>
+  <style>
+    :root {
+      --bg: #16130f;
+      --bg-elevated: #201b15;
+      --bg-soft: #26201a;
+      --paper: #f6e9ea;
+      --paper-dim: #e2d8c0;
+      --amber: #ff4d4d;
+      --amber-dim: #cc0000;
+      --line: rgba(237, 230, 214, 0.14);
+      --line-strong: rgba(237, 230, 214, 0.28);
+      --ok: #5fbf8f;
+      --danger: #ff7b72;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(255, 77, 77, 0.16), transparent 60%),
+        radial-gradient(700px 420px at 105% 10%, rgba(63, 107, 99, 0.18), transparent 60%),
+        var(--bg);
+      color: var(--paper);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    [hidden] { display: none !important; }
+    .shell { width: min(940px, 100%); margin: 0 auto; padding: 28px 18px 72px; }
+    .hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+    .hero h1 {
+      margin: 4px 0 4px;
+      font-size: clamp(30px, 6vw, 46px);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .sub { margin: 0; color: var(--paper-dim); font-size: 14px; max-width: 56ch; }
+    .badge {
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--paper-dim);
+      background: rgba(32, 27, 21, 0.7);
+      white-space: nowrap;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(38, 32, 26, 0.92), rgba(32, 27, 21, 0.92));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: 0.01em; }
+    .card .hint { margin: 0 0 16px; color: var(--paper-dim); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid .full { grid-column: 1 / -1; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-dim); font-weight: 700; }
+    input[type="text"], input[type="email"], input[type="password"], select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--paper);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.18); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .row.between { justify-content: space-between; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-soft);
+      color: var(--paper);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--amber); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--amber); border-color: var(--amber); color: #201400; }
+    .btn-primary:hover:not(:disabled) { background: #ff6666; border-color: #ff6666; }
+    .btn-ghost { background: transparent; }
+    .btn-danger { color: var(--danger); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .drop {
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 14px;
+      padding: 34px 18px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(22, 19, 15, 0.45);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .drop:hover, .drop.over { border-color: var(--amber); background: rgba(255, 77, 77, 0.06); }
+    .drop strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .drop span { color: var(--paper-dim); font-size: 13px; }
+    .status { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--paper-dim); }
+    .status.ok { color: var(--ok); }
+    .status.error { color: var(--danger); }
+    .queue, .results, .recent { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(22, 19, 15, 0.5);
+    }
+    .item .meta { min-width: 0; flex: 1 1 220px; }
+    .item .name { display: block; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item .detail { display: block; font-size: 11px; color: var(--paper-dim); overflow-wrap: anywhere; }
+    .items-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    a { color: var(--amber); }
+    code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12px; }
+    details summary { cursor: pointer; color: var(--paper-dim); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+    details[open] summary { margin-bottom: 14px; }
+    .footer { margin-top: 8px; color: var(--paper-dim); font-size: 12px; text-align: center; }
+    .footer strong { color: var(--paper); }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Missing Sound · internal tool</span>
+        <h1>Studio Uploader</h1>
+        <p class="sub">Sign in with your Missing Sound account, then upload audio, images, or stems straight to Supabase Storage.</p>
+      </div>
+      <span class="badge" id="sessionBadge">Not signed in</span>
+    </header>
+
+    <section class="card" id="authCard">
+      <h2>Sign in</h2>
+      <p class="hint">Uploads use your own account and follow the same bucket policies as the app. No service-role key is stored here.</p>
+      <form id="authForm" class="grid">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <div class="full row">
+          <button class="btn btn-primary" type="submit" id="signInBtn">Sign in</button>
+          <span class="status" id="authStatus" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="uploadCard" hidden>
+      <div class="row between" style="margin-bottom:16px">
+        <div>
+          <h2 style="margin-bottom:2px">Upload files</h2>
+          <p class="hint" style="margin:0" id="accountLine">—</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" type="button" id="signOutBtn">Sign out</button>
+      </div>
+
+      <details id="settings">
+        <summary>Destination settings</summary>
+        <div class="grid">
+          <div class="field">
+            <label for="bucket">Bucket</label>
+            <input id="bucket" type="text" list="buckets" placeholder="samples" />
+            <datalist id="buckets">
+              <option value="samples"></option>
+              <option value="stems"></option>
+              <option value="avatars"></option>
+              <option value="chat-voice"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="folder">Folder / prefix (optional)</label>
+            <input id="folder" type="text" placeholder="your-user-id/beats" />
+          </div>
+          <div class="field full">
+            <label class="row" style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--paper)">
+              <input id="isPublic" type="checkbox" style="width:auto" checked />
+              Public bucket — copy public URLs (turn off for private buckets; signed links are generated instead)
+            </label>
+          </div>
+          <div class="field">
+            <label for="supabaseUrl">Supabase URL</label>
+            <input id="supabaseUrl" type="text" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="supabaseKey">Publishable / anon key</label>
+            <input id="supabaseKey" type="password" spellcheck="false" />
+          </div>
+          <div class="full row">
+            <button class="btn btn-sm" type="button" id="saveConfigBtn">Save settings</button>
+            <span class="status" id="configStatus" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose files to upload">
+        <strong>Drop files here</strong>
+        <span>or click to choose — audio, images, and stems all work</span>
+      </div>
+      <input id="fileInput" type="file" multiple hidden />
+
+      <ul class="queue" id="queue" aria-live="polite"></ul>
+
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-primary" type="button" id="uploadBtn" disabled>Upload</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="clearQueueBtn" disabled>Clear queue</button>
+      </div>
+      <p class="status" id="uploadStatus" aria-live="polite"></p>
+
+      <h2 style="margin-top:24px">Uploaded links</h2>
+      <p class="hint">Copy a URL and paste it into a post, profile, gig, or Creator Rewards form.</p>
+      <ul class="results" id="results"></ul>
+
+      <details id="recentWrap" style="margin-top:22px">
+        <summary>Recent files in this folder</summary>
+        <ul class="recent" id="recent"></ul>
+      </details>
+    </section>
+
+    <p class="footer">Files live in <strong>your Supabase project</strong>. Keep this page private — anyone who can sign in can upload according to your bucket policies.</p>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+    const CONFIG_KEY = 'ms_uploader_config_v1'
+
+    // Defaults point at this project. The publishable key is the same public
+    // key already shipped in the web bundle; RLS is what protects the data.
+    const DEFAULTS = {
+      url: 'https://zdqgbwksovegfometxom.supabase.co',
+      key: 'sb_publishable_16iZa8_JLy-a-50MQPPsjw_J7fHguk9',
+      bucket: 'samples',
+      folder: '',
+      isPublic: true
+    }
+
+    const $ = (id) => document.getElementById(id)
+    const authCard = $('authCard')
+    const uploadCard = $('uploadCard')
+    const sessionBadge = $('sessionBadge')
+    const authStatus = $('authStatus')
+    const configStatus = $('configStatus')
+    const uploadStatus = $('uploadStatus')
+    const queueEl = $('queue')
+    const resultsEl = $('results')
+    const recentEl = $('recent')
+    const dropEl = $('drop')
+    const fileInput = $('fileInput')
+    const uploadBtn = $('uploadBtn')
+    const clearQueueBtn = $('clearQueueBtn')
+    const signInBtn = $('signInBtn')
+    const accountLine = $('accountLine')
+
+    let cfg = loadConfig()
+    let client = null
+    let session = null
+    let selectedFiles = []
+    let accountRole = ''
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}')
+        return { ...DEFAULTS, ...saved }
+      } catch (e) {
+        return { ...DEFAULTS }
+      }
+    }
+
+    function saveConfig() {
+      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)) } catch (e) { /* ignore */ }
+    }
+
+    function connectClient() {
+      client = createClient(cfg.url, cfg.key, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      })
+    }
+
+    function setStatus(el, message, kind) {
+      el.textContent = message || ''
+      el.className = `status${kind ? ' ' + kind : ''}`
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0
+      if (n < 1024) return `${n} B`
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
+      if (n < 1024 * 1024 * 1024) return `${(n / 1024 / 1024).toFixed(1)} MB`
+      return `${(n / 1024 / 1024 / 1024).toFixed(2)} GB`
+    }
+
+    function normalizeFolder(value) {
+      return String(value || '')
+        .replace(/\\/g, '/')
+        .replace(/\.\.+/g, '')
+        .replace(/^\/+|\/+$/g, '')
+        .replace(/\/{2,}/g, '/')
+    }
+
+    function safeFileName(name) {
+      const base = String(name || 'file').split(/[\\/]/).pop() || 'file'
+      const cleaned = base
+        .normalize('NFKD')
+        .replace(/[^\w.\-]+/g, '-')
+        .replace(/-{2,}/g, '-')
+        .replace(/^[-.]+|[-.]+$/g, '')
+      return (cleaned || 'file').slice(-120)
+    }
+
+    function currentBucket() {
+      return (cfg.bucket || '').trim()
+    }
+
+    function currentFolder() {
+      const folder = normalizeFolder(cfg.folder)
+      if (folder) return folder
+      return session && session.user ? session.user.id : ''
+    }
+
+    function applyConfigToInputs() {
+      $('bucket').value = cfg.bucket
+      $('folder').value = cfg.folder
+      $('isPublic').checked = Boolean(cfg.isPublic)
+      $('supabaseUrl').value = cfg.url
+      $('supabaseKey').value = cfg.key
+    }
+
+    function readConfigFromInputs() {
+      cfg = {
+        ...cfg,
+        url: $('supabaseUrl').value.trim().replace(/\/+$/, ''),
+        key: $('supabaseKey').value.trim(),
+        bucket: $('bucket').value.trim() || 'samples',
+        folder: $('folder').value.trim(),
+        isPublic: $('isPublic').checked
+      }
+    }
+
+    async function copyText(text) {
+      if (!text) return
+      try {
+        await navigator.clipboard.writeText(text)
+        return true
+      } catch (e) {
+        window.prompt('Copy this link:', text)
+        return false
+      }
+    }
+
+    function addItem(listEl, { name, detail, url, onDelete, linkLabel }, atEnd = false) {
+      const li = document.createElement('li')
+      li.className = 'item'
+
+      const meta = document.createElement('div')
+      meta.className = 'meta'
+      const nameEl = document.createElement('span')
+      nameEl.className = 'name'
+      nameEl.textContent = name || 'file'
+      nameEl.title = name || 'file'
+      meta.appendChild(nameEl)
+      if (detail) {
+        const detailEl = document.createElement('span')
+        detailEl.className = 'detail'
+        detailEl.textContent = detail
+        meta.appendChild(detailEl)
+      }
+      li.appendChild(meta)
+
+      const actions = document.createElement('div')
+      actions.className = 'items-actions'
+
+      if (url) {
+        const open = document.createElement('a')
+        open.className = 'btn btn-sm btn-ghost'
+        open.href = url
+        open.target = '_blank'
+        open.rel = 'noopener noreferrer'
+        open.textContent = linkLabel || 'Open'
+        actions.appendChild(open)
+
+        const copy = document.createElement('button')
+        copy.type = 'button'
+        copy.className = 'btn btn-sm'
+        copy.textContent = 'Copy link'
+        copy.addEventListener('click', async () => {
+          const ok = await copyText(url)
+          copy.textContent = ok ? 'Copied' : 'Copy link'
+          setTimeout(() => { copy.textContent = 'Copy link' }, 1500)
+        })
+        actions.appendChild(copy)
+      }
+
+      if (onDelete) {
+        const del = document.createElement('button')
+        del.type = 'button'
+        del.className = 'btn btn-sm btn-danger'
+        del.textContent = 'Delete'
+        del.addEventListener('click', onDelete)
+        actions.appendChild(del)
+      }
+
+      if (actions.childNodes.length) li.appendChild(actions)
+      if (atEnd) listEl.appendChild(li)
+      else listEl.prepend(li)
+      return li
+    }
+
+    async function fileUrl(path) {
+      if (!client || !path) return ''
+      if (cfg.isPublic) {
+        const { data } = client.storage.from(currentBucket()).getPublicUrl(path)
+        return data ? data.publicUrl : ''
+      }
+      const { data, error } = await client.storage.from(currentBucket()).createSignedUrl(path, 60 * 60 * 24 * 7)
+      if (error) return ''
+      return data ? data.signedUrl : ''
+    }
+
+    async function loadAccount() {
+      if (!session || !session.user) return
+      accountRole = ''
+      let label = session.user.email || session.user.id
+      try {
+        const { data } = await client
+          .from('profiles')
+          .select('name, role')
+          .eq('id', session.user.id)
+          .maybeSingle()
+        if (data) {
+          accountRole = data.role || ''
+          label = `${data.name || session.user.email}${data.role ? ' · ' + data.role : ''}`
+        }
+      } catch (e) {
+        // Profile lookup is optional; uploads still work.
+      }
+      accountLine.textContent = label
+    }
+
+    function setSession(nextSession) {
+      session = nextSession
+      const signedIn = Boolean(session && session.user)
+      authCard.hidden = signedIn
+      uploadCard.hidden = !signedIn
+      sessionBadge.textContent = signedIn ? (session.user.email || 'Signed in') : 'Not signed in'
+      if (signedIn) {
+        if (!cfg.folder) $('folder').placeholder = session.user.id
+        loadAccount()
+        refreshRecent()
+      } else {
+        selectedFiles = []
+        renderQueue()
+        resultsEl.innerHTML = ''
+        recentEl.innerHTML = ''
+      }
+    }
+
+    function addFiles(fileList) {
+      const files = Array.from(fileList || []).filter(Boolean)
+      if (!files.length) return
+      selectedFiles = selectedFiles.concat(files)
+      renderQueue()
+      setStatus(uploadStatus, `${selectedFiles.length} file${selectedFiles.length === 1 ? '' : 's'} ready.`)
+    }
+
+    function renderQueue() {
+      queueEl.innerHTML = ''
+      selectedFiles.forEach((file, index) => {
+        addItem(queueEl, {
+          name: file.name,
+          detail: `${formatBytes(file.size)} · ${file.type || 'unknown type'}`,
+          onDelete: () => {
+            selectedFiles.splice(index, 1)
+            renderQueue()
+          }
+        }, true)
+      })
+      const hasFiles = selectedFiles.length > 0
+      uploadBtn.disabled = !hasFiles
+      clearQueueBtn.disabled = !hasFiles
+      uploadBtn.textContent = hasFiles ? `Upload ${selectedFiles.length} file${selectedFiles.length === 1 ? '' : 's'}` : 'Upload'
+    }
+
+    async function uploadAll() {
+      if (!session || !client) return
+      if (!selectedFiles.length) return
+      const bucket = currentBucket()
+      if (!bucket) {
+        setStatus(uploadStatus, 'Choose a bucket first.', 'error')
+        return
+      }
+
+      uploadBtn.disabled = true
+      clearQueueBtn.disabled = true
+      resultsEl.innerHTML = ''
+      const folder = currentFolder()
+      const files = selectedFiles.slice()
+
+      for (let i = 0; i < files.length; i += 1) {
+        const file = files[i]
+        const suffix = Math.random().toString(36).slice(2, 8)
+        const path = [folder, `${Date.now()}-${i}-${suffix}-${safeFileName(file.name)}`].filter(Boolean).join('/')
+        setStatus(uploadStatus, `Uploading ${i + 1} of ${files.length}: ${file.name}`)
+
+        const { error } = await client.storage.from(bucket).upload(path, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type || 'application/octet-stream'
+        })
+
+        if (error) {
+          addItem(resultsEl, {
+            name: file.name,
+            detail: `Failed · ${error.message}`
+          })
+          continue
+        }
+
+        const url = await fileUrl(path)
+        addItem(resultsEl, {
+          name: file.name,
+          detail: `${bucket}/${path}${cfg.isPublic ? '' : ' · signed link valid 7 days'}`,
+          url
+        })
+      }
+
+      selectedFiles = []
+      renderQueue()
+      uploadBtn.disabled = true
+      clearQueueBtn.disabled = true
+      setStatus(uploadStatus, 'Upload complete.', 'ok')
+      refreshRecent(true)
+    }
+
+    async function refreshRecent(forceOpen) {
+      if (!session || !client) return
+      if (forceOpen) $('recentWrap').open = true
+      recentEl.innerHTML = ''
+      const bucket = currentBucket()
+      const folder = currentFolder()
+      if (!bucket) return
+
+      const { data, error } = await client.storage.from(bucket).list(folder, {
+        limit: 25,
+        sortBy: { column: 'created_at', order: 'desc' }
+      })
+
+      if (error) {
+        addItem(recentEl, { name: 'Could not list files', detail: error.message })
+        return
+      }
+
+      const files = (data || []).filter((entry) => entry.id)
+      if (!files.length) {
+        addItem(recentEl, { name: 'No files yet', detail: folder ? `in ${folder}` : 'in this bucket' })
+        return
+      }
+
+      files.forEach((entry) => {
+        const path = folder ? `${folder}/${entry.name}` : entry.name
+        const li = addItem(recentEl, {
+          name: entry.name,
+          detail: `${formatBytes(entry.metadata && entry.metadata.size)} · ${entry.created_at ? new Date(entry.created_at).toLocaleString() : ''}`,
+          onDelete: async () => {
+            if (!window.confirm(`Delete ${entry.name}? This cannot be undone.`)) return
+            const { error: removeError } = await client.storage.from(bucket).remove([path])
+            if (removeError) {
+              addItem(recentEl, { name: entry.name, detail: `Delete failed · ${removeError.message}` })
+              return
+            }
+            refreshRecent()
+          }
+        })
+
+        const actions = li.querySelector('.items-actions') || document.createElement('div')
+        actions.className = 'items-actions'
+        const copy = document.createElement('button')
+        copy.type = 'button'
+        copy.className = 'btn btn-sm'
+        copy.textContent = 'Copy link'
+        copy.addEventListener('click', async () => {
+          const url = await fileUrl(path)
+          if (!url) {
+            setStatus(uploadStatus, 'Could not create a link for that file.', 'error')
+            return
+          }
+          const ok = await copyText(url)
+          copy.textContent = ok ? 'Copied' : 'Copy link'
+          setTimeout(() => { copy.textContent = 'Copy link' }, 1500)
+        })
+        actions.appendChild(copy)
+        if (!li.contains(actions)) li.appendChild(actions)
+      })
+    }
+
+    // --- events -----------------------------------------------------------
+
+    $('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault()
+      setStatus(authStatus, 'Signing in…')
+      signInBtn.disabled = true
+      try {
+        const { error } = await client.auth.signInWithPassword({
+          email: $('email').value.trim(),
+          password: $('password').value
+        })
+        if (error) {
+          setStatus(authStatus, error.message, 'error')
+          return
+        }
+        setStatus(authStatus, '')
+        $('password').value = ''
+      } catch (e) {
+        setStatus(authStatus, e && e.message ? e.message : 'Sign in failed.', 'error')
+      } finally {
+        signInBtn.disabled = false
+      }
+    })
+
+    $('signOutBtn').addEventListener('click', async () => {
+      await client.auth.signOut()
+    })
+
+    $('saveConfigBtn').addEventListener('click', async () => {
+      readConfigFromInputs()
+      if (!/^https:\/\//i.test(cfg.url)) {
+        setStatus(configStatus, 'Supabase URL must start with https://', 'error')
+        return
+      }
+      if (!cfg.key) {
+        setStatus(configStatus, 'Publishable / anon key is required.', 'error')
+        return
+      }
+      saveConfig()
+      connectClient()
+      setStatus(configStatus, 'Saved. Reconnecting…', 'ok')
+      const { data } = await client.auth.getSession()
+      setSession(data ? data.session : null)
+      setStatus(configStatus, 'Saved.', 'ok')
+    })
+
+    dropEl.addEventListener('click', () => fileInput.click())
+    dropEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        fileInput.click()
+      }
+    })
+    ;['dragenter', 'dragover'].forEach((name) => {
+      dropEl.addEventListener(name, (event) => {
+        event.preventDefault()
+        dropEl.classList.add('over')
+      })
+    })
+    ;['dragleave', 'drop'].forEach((name) => {
+      dropEl.addEventListener(name, (event) => {
+        event.preventDefault()
+        dropEl.classList.remove('over')
+      })
+    })
+    dropEl.addEventListener('drop', (event) => {
+      if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files)
+    })
+    fileInput.addEventListener('change', () => {
+      addFiles(fileInput.files)
+      fileInput.value = ''
+    })
+
+    uploadBtn.addEventListener('click', uploadAll)
+    clearQueueBtn.addEventListener('click', () => {
+      selectedFiles = []
+      renderQueue()
+      setStatus(uploadStatus, '')
+    })
+
+    $('bucket').addEventListener('change', () => { cfg.bucket = $('bucket').value.trim(); saveConfig(); refreshRecent() })
+    $('folder').addEventListener('change', () => { cfg.folder = $('folder').value.trim(); saveConfig(); refreshRecent() })
+    $('isPublic').addEventListener('change', () => { cfg.isPublic = $('isPublic').checked; saveConfig() })
+
+    // --- boot -------------------------------------------------------------
+
+    applyConfigToInputs()
+    renderQueue()
+    connectClient()
+
+    try {
+      const { data } = await client.auth.getSession()
+      setSession(data ? data.session : null)
+    } catch (e) {
+      setStatus(authStatus, 'Could not reach Supabase. Check the URL/key under Destination settings.', 'error')
+    }
+
+    client.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession)
+    })
+  </script>
+</body>
+</html>

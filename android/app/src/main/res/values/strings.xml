@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Missing Sound</string>
+    <string name="title_activity_main">Missing Sound</string>
+    <string name="package_name">com.rdosio.missingsound</string>
+    <string name="custom_url_scheme">com.rdosio.missingsound</string>
+</resources>

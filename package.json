@@ -1,0 +1,55 @@
+{
+  "name": "missing-sound",
+  "private": true,
+  "version": "1.10.0",
+  "type": "module",
+  "capacitor": {
+    "appId": "com.rdosio.missingsound",
+    "appName": "missing-sound",
+    "webDir": "dist"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android:sync": "vite build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:run": "vite build && npx cap run android",
+    "android:build": "vite build && npx cap sync android && cd android && ./gradlew assembleDebug && cd ..",
+    "android:release": "vite build && npx cap sync android && cd android && ./gradlew assembleRelease && cd ..",
+    "assets:generate": "npx capacitor-assets generate --android",
+    "video:render": "remotion render src/remotion/index.ts PromoVideo out/promo.mp4",
+    "video:awards": "remotion render src/remotion/index.ts AwardsPromo out/awards-promo.mp4",
+    "video:awards:poster": "remotion still src/remotion/index.ts AwardsPromo out/awards-promo-cover.png --frame=40 --image-format=png",
+    "video:studio": "remotion studio src/remotion/index.ts",
+    "poster:render": "remotion still src/remotion/index.ts FeaturePoster out/new-features-poster.png --image-format=png",
+    "slides:render": "node scripts/render-feature-slides.cjs",
+    "screens:render": "node scripts/render-store-screens.cjs"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.1.0",
+    "@capacitor/android": "^8.5.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "^8.5.1",
+    "@capacitor/core": "^8.5.1",
+    "@capacitor/haptics": "^8.0.2",
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "@remotion/cli": "4.0.535",
+    "@supabase/supabase-js": "^2.45.4",
+    "hls.js": "^1.7.3",
+    "lamejs": "^1.2.1",
+    "leaflet": "1.9.4",
+    "lucide-react": "^0.441.0",
+    "mp4-muxer": "^5.2.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0",
+    "remotion": "4.0.535"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^5.4.0"
+  }
+}

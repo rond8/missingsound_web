@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+my-video/node_modules/
+
+# Build output
+dist/
+out/
+android/build/
+android/app/build/
+android/.gradle/
+android/.kotlin/
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+google-services.json
+serviceAccount*.json
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.iml
+
+# Logs and caches
+*.log
+npm-debug.log*
+.cache/
+.vite/
+
+# Nested standalone video project (has its own .git)
+my-video/
