@@ -10,9 +10,12 @@ import { initializeAdMob } from './lib/adMob'
 // Initialize AdMob
 initializeAdMob().catch(err => console.error('AdMob init failed:', err));
 
+const base = import.meta.env.BASE_URL
+const basename = base.startsWith('/') && base !== '/' ? base.replace(/\/$/, '') : undefined
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter basename={basename} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AppProvider>
         <DeepLinkHandler />
         <App />

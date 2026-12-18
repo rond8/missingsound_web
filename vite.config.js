@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  // './' for the Capacitor app; the Pages workflow sets VITE_BASE.
+  base: process.env.VITE_BASE || './',
   server: {
     host: true,
     port: 5173,
